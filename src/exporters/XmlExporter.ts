@@ -5,8 +5,8 @@ import { XMLBuilder } from "fast-xml-parser";
 
 export class XmlExporter extends DataExporter {
   protected render(): string {
-    const builder = new XMLBuilder({ format: true });
-    return builder.build(this.data);
+    const builder = new XMLBuilder({ format: true, ignoreAttributes: false });
+    return builder.build({ users: { user: this.data } });
   }
 
   protected afterRender(): void {
@@ -23,6 +23,6 @@ export class XmlExporter extends DataExporter {
       mkdirSync(outputDir, { recursive: true });
     }
 
-    writeFileSync("report.xml", this.result, "utf-8");
+    writeFileSync(filePath, this.result, "utf-8");
   }
 }

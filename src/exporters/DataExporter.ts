@@ -9,7 +9,7 @@ export abstract class DataExporter {
     const loadedData = await this.load();
     const transformedData = this.transform(loadedData);
     this.data = transformedData;
-    
+
     this.beforeRender();
     this.result = this.render();
     this.afterRender();
@@ -17,12 +17,16 @@ export abstract class DataExporter {
   }
 
   protected async load() {
-      const response = await fetch("https://jsonplaceholder.typicode.com/users")
-      return response.json();
+    const response = await fetch("https://jsonplaceholder.typicode.com/users");
+    return response.json();
   }
 
-  protected transform(data: {[key: string]: any}[]): UserData[] {
-    return data.map(({id, name, phone, email}): UserData => ({id, name, phone, email}) ) 
+  protected transform(data: { [key: string]: any }[]): UserData[] {
+    return data
+      .map(
+        ({ id, name, phone, email }): UserData => ({ id, name, phone, email })
+      )
+      .sort((a, b) => a.name.localeCompare(b.name));
   }
 
   protected beforeRender() {
